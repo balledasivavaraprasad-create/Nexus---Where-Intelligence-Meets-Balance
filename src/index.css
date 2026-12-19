@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --canvas-beige: #f5f3ee;
+  --canvas-stone: #ece8df;
+  --surface-white: #ffffff;
+  --surface-ivory: #faf9f6;
+  --surface-obsidian: #111111;
+  --surface-obsidian-soft: #1a1918;
+  --ink-primary: #111111;
+  --ink-secondary: #57544e;
+  --ink-muted: #7c7870;
+  --border-hairline: rgba(17, 17, 17, 0.08);
+  --border-strong: rgba(17, 17, 17, 0.16);
+}
+
+html,
+body {
+  background-color: var(--canvas-beige);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial Display Typography */
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+
+/* Strictly Tabular Numerals for Engineering Telemetry */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple-grade Pure White Surface over Warm Beige Canvas */
+.editorial-surface {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(17, 17, 17, 0.025), 0 14px 36px -18px rgba(17, 17, 17, 0.07);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-surface-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.04), 0 22px 44px -18px rgba(17, 17, 17, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Signature Apple Matte Obsidian Feature Surface */
+.obsidian-surface {
+  background-color: var(--surface-obsidian);
+  color: #f5f3ee;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 46px -18px rgba(17, 17, 17, 0.38);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.obsidian-surface-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 56px -18px rgba(17, 17, 17, 0.48);
+  transform: translateY(-2px);
+}
+
+/* Warm Stone Recessed Surface */
+.stone-surface {
+  background-color: var(--canvas-stone);
+  border: 1px solid rgba(17, 17, 17, 0.06);
+}
+
+/* Subtle Apple Light-Sweep Specular Sheen on Primary Buttons */
+.btn-obsidian {
+  position: relative;
+  overflow: hidden;
+  background-color: #111111;
+  color: #faf9f6;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-obsidian:hover {
+  background-color: #242321;
+  box-shadow: 0 8px 22px -10px rgba(17, 17, 17, 0.5);
+}
+
+.btn-obsidian:active {
+  transform: scale(0.985);
+}
+
+/* Subtle Atmospheric Warm Daylight Wash (Pure CSS, Zero 3D) */
+.warm-canvas-bg {
+  background: radial-gradient(
+      1100px 540px at 78% -6%,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(245, 243, 238, 0) 70%
+    ),
+    radial-gradient(
+      900px 460px at 12% 18%,
+      rgba(232, 224, 210, 0.48) 0%,
+      rgba(245, 243, 238, 0) 65%
+    ),
+    #f5f3ee;
+}
+
+/* Refined Minimal Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 17, 0.28);
+}
+
+/* Crisp Focus Ring for Keyboard Accessibility */
+*:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

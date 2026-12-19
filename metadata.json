@@ -1,0 +1,6 @@
+{
+  "name": "NEXUS Engineering Intelligence",
+  "description": "AI-native Engineering Project Intelligence platform reconciling planned tasks with real code, PRs, CI, blockers, and deadline risks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
